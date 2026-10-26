@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/stores/auth.store'
 import { canAccessPage, ROLE_HOME_PATH } from '@/lib/roleAccess'
 
@@ -12,6 +12,8 @@ const Reports = lazy(() => import('@/pages/Reports').then((module) => ({ default
 const Customers = lazy(() => import('@/pages/Customers').then((module) => ({ default: module.Customers })))
 const Users = lazy(() => import('@/pages/Users').then((module) => ({ default: module.Users })))
 const Notifications = lazy(() => import('@/pages/Notifications').then((module) => ({ default: module.Notifications })))
+
+const PUBLIC_PAGE_TITLE = 'COMS | Cloudmare Order Management System'
 
 function ProtectedRoute({ children, path }: { children: React.ReactNode; path: string }) {
   const { isAuthenticated, user } = useAuthStore()
@@ -36,6 +38,26 @@ function RoleHomeRedirect() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  const { isAuthenticated, user } = useAuthStore()
+
+  useEffect(() => {
+    const isPublicPage = ['/login', '/forgot-password', '/reset-password'].includes(pathname)
+    if (!isAuthenticated || !user || isPublicPage) {
+      document.title = PUBLIC_PAGE_TITLE
+      return
+    }
+
+    const activePage = pathname
+      .split('/')
+      .filter(Boolean)
+      .pop()
+      ?.replace(/-/g, ' ')
+      .replace(/\b\w/g, (letter: string) => letter.toUpperCase())
+
+    document.title = activePage ? `${activePage} | COMS` : PUBLIC_PAGE_TITLE
+  }, [isAuthenticated, pathname, user])
+
   return (
     <Suspense fallback={<div role="status" aria-label="Loading page" />}>
       <Routes>

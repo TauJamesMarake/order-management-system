@@ -170,7 +170,11 @@ function BrandPanel() {
       }} />
 
       {/* Centre area */}
-      <div style={{ position: 'relative', zIndex: 1, flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px 0' }}>
+      <div style={{
+        position: 'relative', zIndex: 1,
+        flex: 1, display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'center', padding: '24px 0'
+      }}>
 
         {/* Abstract mineral/mining SVG illustration */}
         <svg width="220" height="220" viewBox="0 0 220 220" fill="none" aria-hidden="true">
@@ -203,13 +207,13 @@ function BrandPanel() {
           margin: '16px 0 0',
           fontFamily: 'monospace',
           fontSize: 18,
-          fontWeight: 500,
+          fontWeight: 700,
           color: '#fff',
           textAlign: 'center',
           lineHeight: 1.3,
         }}>
-          Order Management System<br />
-          <span style={{ color: T.cream, fontSize: 15, fontWeight: 400, fontFamily: 'Satoshi, sans-serif' }}>
+          Cloud Mare Order Management System<br />
+          <span style={{ color: T.cream, fontSize: 15, fontWeight: 400, fontFamily: 'Poppins, sans-serif' }}>
             Manage With Precision.
           </span>
         </p>
@@ -217,8 +221,8 @@ function BrandPanel() {
 
       {/* Copyright */}
       <div style={{ position: 'relative', zIndex: 1 }}>
-        <p style={{ margin: 0, fontFamily: 'monospace', fontSize: 10, color: 'rgba(239, 236, 230, 0.72)', letterSpacing: '0.04em' }}>
-          © {new Date().getFullYear()} Cloud Mare
+        <p style={{ margin: 0, fontFamily: 'monospace', fontSize: 16, color: 'rgba(239, 236, 230, 0.72)', letterSpacing: '0.04em' }}>
+          © Cloud Mare {new Date().getFullYear()}
         </p>
       </div>
     </div>

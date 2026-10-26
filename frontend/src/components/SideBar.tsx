@@ -99,15 +99,13 @@ export function SideBar({ activePage }: { activePage: string }) {
     const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
     // Reads the same ['notifications'] cache TopBar's live subscription
-    // keeps fresh — no Realtime subscription of its own here, see
-    // useNotificationBadge.ts for why that ownership lives in TopBar.
     const badgeCount = useNotificationBadge()
 
     const roleStyle = useMemo(() => {
         const cfg: Record<string, { bg: string; text: string; label: string }> = {
-            admin: { bg: '#FEF0E8', text: T.rust, label: 'Administrator' },
-            clerk: { bg: '#E0F0F0', text: T.deepTeal, label: 'Clerk' },
-            viewer: { bg: T.panelBg, text: T.inkSecondary, label: 'Viewer' },
+            admin: { bg: T.rust, text: '#FEF0E8', label: 'Administrator' },
+            clerk: { bg: T.deepTeal, text: '#E0F0F0', label: 'Clerk' },
+            viewer: { bg: T.inkSecondary, text: T.panelBg, label: 'Viewer' },
         }
         if (!user) return cfg.viewer
         return cfg[user.role] ?? cfg.viewer
@@ -145,14 +143,14 @@ export function SideBar({ activePage }: { activePage: string }) {
                             width: 40,
                             height: 40,
                             borderRadius: 12,
-                            backgroundColor: T.teal,
+                            backgroundColor: T.white,
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                         }}
                     >
                         <img
-                            src={new URL('../assets/cloudmare_logo.png', import.meta.url).href}
+                            src={new URL('../assets/cloudmare_logo.svg', import.meta.url).href}
                             alt="OMS logo"
                             width={40}
                             height={40}
@@ -160,14 +158,14 @@ export function SideBar({ activePage }: { activePage: string }) {
                         />
                     </div>
                     <div>
-                        <p style={{ margin: 0, fontSize: 16, fontWeight: 700, color: T.darkBg, letterSpacing: '0.02em' }}>M A R E</p>
+                        <p style={{ margin: 0, fontSize: 16, fontWeight: 700, color: T.darkBg, letterSpacing: '0.02em' }}>C O M S</p>
                         <p style={{ margin: 0, fontSize: 10, color: T.teal, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                             Order Management
                         </p>
                     </div>
                 </div>
 
-                <div style={{ padding: '20px 16px', borderTop: `1px solid ${T.charcoal}`, display: 'flex', flexDirection: 'column', gap: 4 }}></div>
+                <div style={{ padding: '20px 16px', display: 'flex', flexDirection: 'column', gap: 4 }}></div>
 
                 <nav style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {NAV_ITEMS.filter(({ path }) => !path || (user && canAccessPage(user.role, path))).map(({ id, label, icon: Icon, path }) => {
@@ -224,7 +222,7 @@ export function SideBar({ activePage }: { activePage: string }) {
                 </nav>
             </div>
 
-            <div style={{ padding: '16px', borderTop: `1px solid ${T.charcoal}`, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <div
                     style={{
                         display: 'flex',
@@ -242,17 +240,21 @@ export function SideBar({ activePage }: { activePage: string }) {
                             width: 40,
                             height: 40,
                             borderRadius: 12,
-                            background: `linear-gradient(135deg, ${T.deepTeal}, ${T.charcoal})`,
+                            background: `linear-gradient(135deg, ${T.darkBg}, ${T.charcoal})`,
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             flexShrink: 0,
                         }}
                     >
-                        <span style={{ color: T.white, fontSize: 13, fontWeight: 700 }}>{initials}</span>
+                        <span style={{ color: T.white, fontSize: 18, fontWeight: 700 }}>{initials}</span>
                     </div>
                     <div style={{ minWidth: 0, flex: 1 }}>
-                        <p style={{ margin: 0, fontSize: 13, fontWeight: 700, color: T.inkPrimary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        <p style={{
+                            margin: 0, fontSize: 13, fontWeight: 700,
+                            color: T.inkPrimary, whiteSpace: 'nowrap',
+                            overflow: 'hidden', textOverflow: 'ellipsis'
+                        }}>
                             {user?.full_name ?? 'System User'}
                         </p>
                         <span
@@ -261,7 +263,7 @@ export function SideBar({ activePage }: { activePage: string }) {
                                 padding: '0 8px',
                                 borderRadius: 4,
                                 marginTop: 4,
-                                backgroundColor: T.white,
+                                backgroundColor: T.inkPrimary,
                                 color: roleStyle.text,
                                 fontSize: 10,
                                 fontWeight: 700,

@@ -27,12 +27,12 @@ function fmtDate(iso: string): string {
 }
 
 // Status configuration mapping
-const STATUS_CFG: Record<string, { bg: string; text: string; dot: string; label: string }> = {
-  pending: { bg: '#FEF0E8', text: '#9A3B0A', dot: T.orange, label: 'Pending' },
-  confirmed: { bg: '#E0F0F0', text: '#0A4A4A', dot: T.teal, label: 'Confirmed' },
-  dispatched: { bg: '#E0ECEC', text: '#0C3E3E', dot: T.deepTeal, label: 'Dispatched' },
-  delivered: { bg: '#D4ECEC', text: '#0A4A4A', dot: T.success, label: 'Delivered' },
-  cancelled: { bg: '#FAE8E5', text: '#6B1A10', dot: T.rust, label: 'Cancelled' },
+const STATUS_CFG: Record<string, { bg: string; text: string; label: string }> = {
+  pending: { bg: '#9A3B0A', text: '#FEF0E8', label: 'Pending' }, // T.orange
+  confirmed: { bg: '#0A4A4A', text: '#E0F0F0 ', label: 'Confirmed' }, //T.real
+  dispatched: { bg: '#0C3E3E', text: '#E0ECEC', label: 'Dispatched' }, // T.deepTeal
+  delivered: { bg: '#0A4A4A ', text: '#D4ECEC', label: 'Delivered' }, //T.success
+  cancelled: { bg: '#6B1A10', text: '#FAE8E5', label: 'Cancelled' }, // T.rust
 }
 
 // Custom Professional SVG Icons
@@ -54,31 +54,48 @@ function CancelOrderIcon({ color }: { color: string }) {
   return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" /></svg>
 }
 function CloseIcon({ color }: { color: string }) {
-  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+  return <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+    stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
 }
 
 // Reusable custom component status pill
 function StatusPill({ status }: { status: string }) {
-  const cfg = STATUS_CFG[status] ?? { bg: T.panelBg, text: T.inkSecondary, dot: T.inkGhost, label: status }
+  const cfg = STATUS_CFG[status] ?? { bg: T.panelBg, text: T.inkSecondary, label: status }
   return (
     <span style={{
-      display: 'inline-flex', alignItems: 'center', gap: 6,
-      padding: '5px 12px', borderRadius: 30,
-      backgroundColor: cfg.bg, color: cfg.text,
-      fontSize: 12, fontWeight: 600, textTransform: 'capitalize'
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 6,
+      padding: '5px 10px',
+      borderRadius: 30,
+      backgroundColor: cfg.bg,
+      color: cfg.text,
+      fontSize: 12, fontWeight: 600,
+      textTransform: 'capitalize'
     }}>
-      <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: cfg.dot, display: 'inline-block' }} />
       {cfg.label}
     </span>
   )
 }
 
 interface iFilterState {
-  search: string; status: string; mineralType: string
-  dateFrom: string; dateTo: string; page: number
+  search: string;
+  status: string;
+  mineralType: string;
+  dateFrom: string;
+  dateTo: string;
+  page: number
 }
 const FILTER_DEFAULTS: iFilterState = {
-  search: '', status: '', mineralType: '', dateFrom: '', dateTo: '', page: 1,
+  search: '',
+  status: '',
+  mineralType: '',
+  dateFrom: '',
+  dateTo: '',
+  page: 1,
 }
 
 interface iOrderFormState {
@@ -91,7 +108,12 @@ interface iOrderFormState {
 }
 
 const ORDER_FORM_DEFAULTS: iOrderFormState = {
-  client_name: '', mineral_type: '', quantity_kg: '', unit_price_zar: '', notes: '', status: 'pending'
+  client_name: '',
+  mineral_type: '',
+  quantity_kg: '',
+  unit_price_zar: '',
+  notes: '',
+  status: 'pending'
 }
 
 type OrderModalMode = { kind: 'create' } | { kind: 'edit'; order: iOrder } | null
@@ -173,7 +195,7 @@ export function OrdersPage() {
     queryClient.invalidateQueries({ queryKey: ['customer-accounts'] })
     queryClient.invalidateQueries({ queryKey: ['dashboard-summary'] })
     queryClient.invalidateQueries({ queryKey: ['reports-summary'] })
-    queryClient.invalidateQueries({ queryKey: [ 'notifications'] })
+    queryClient.invalidateQueries({ queryKey: ['notifications'] })
   }
 
   const createMutation = useMutation({
@@ -353,6 +375,7 @@ export function OrdersPage() {
               )}
             </div>
 
+            {/* Filter controls */}
             <div style={{
               backgroundColor: T.white, borderRadius: 16, padding: '14px 20px',
               border: `1px solid ${T.mutedCream}60`,
@@ -429,7 +452,7 @@ export function OrdersPage() {
                   <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                     <thead>
                       <tr style={{ backgroundColor: T.panelBg, borderBottom: `1px solid ${T.mutedCream}` }}>
-                        {['Order Ref ID', 'Client Account', 'Item Name', 'Quantity', 'Price', 'Workflow State', 'Date Created', ''].map((heading, idx) => (
+                        {['Order Ref ID', 'Client', 'Item Name', 'Quantity', 'Price', 'Workflow State', 'Date Created', ''].map((heading, idx) => (
                           <th key={heading || idx} style={{
                             padding: '16px 20px', fontSize: 11, fontWeight: 700, color: T.inkSecondary,
                             textTransform: 'uppercase', letterSpacing: '0.04em', textAlign: idx === 3 || idx === 4 ? 'right' : 'left'
@@ -447,16 +470,13 @@ export function OrdersPage() {
                             onMouseLeave={() => setHoveredRow(null)}
                             style={{
                               borderBottom: `1px solid ${T.panelBg}`,
-                              backgroundColor: isHovered ? `${T.cream}25` : 'transparent',
+                              backgroundColor: isHovered ? `${T.cream}50` : 'transparent',
                               transition: 'background-color 0.15s ease'
                             }}
                           >
                             <td style={{ padding: '16px 20px', fontSize: 13, fontWeight: 700, color: T.deepTeal }}>{order.order_number}</td>
                             <td style={{ padding: '16px 20px' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                                <div style={{ width: 28, height: 28, borderRadius: '50%', backgroundColor: T.mutedCream, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                  <span style={{ fontSize: 10, fontWeight: 700, color: T.inkSecondary }}>{order.client_name.slice(0, 2).toUpperCase()}</span>
-                                </div>
                                 <span style={{ fontSize: 13, fontWeight: 600, color: T.inkPrimary }}>{order.client_name}</span>
                               </div>
                             </td>

@@ -27,12 +27,12 @@ function fmtDate(iso: string): string {
 }
 
 // Status configuration
-const STATUS_CFG: Record<string, { bg: string; text: string; dot: string; label: string }> = {
-  pending: { bg: '#FEF0E8', text: '#9A3B0A', dot: T.orange, label: 'Pending' },
-  confirmed: { bg: '#E0F0F0', text: '#0A4A4A', dot: T.teal, label: 'Confirmed' },
-  dispatched: { bg: '#E0ECEC', text: '#0C3E3E', dot: T.deepTeal, label: 'Dispatched' },
-  delivered: { bg: '#D4ECEC', text: '#0A4A4A', dot: T.success, label: 'Delivered' },
-  cancelled: { bg: '#FAE8E5', text: '#6b1010', dot: T.rust, label: 'Cancelled' },
+const STATUS_CFG: Record<string, { bg: string; text: string; label: string }> = {
+  pending: { bg: '#9A3B0A', text: '#FEF0E8', label: 'Pending' },
+  confirmed: { bg: '#0A4A4A', text: '#E0F0F0', label: 'Confirmed' },
+  dispatched: { bg: '#0C3E3E', text: '#E0ECEC', label: 'Dispatched' },
+  delivered: { bg: '#0A4A4A', text: '#D4ECEC', label: 'Delivered' },
+  cancelled: { bg: '#6b1010', text: '#FAE8E5', label: 'Cancelled' },
 }
 
 function AlertIcon() {
@@ -40,7 +40,7 @@ function AlertIcon() {
 }
 
 function StatusPill({ status }: { status: string }) {
-  const cfg = STATUS_CFG[status] ?? { bg: T.panelBg, text: T.inkSecondary, dot: T.inkGhost, label: status }
+  const cfg = STATUS_CFG[status] ?? { bg: T.panelBg, text: T.inkSecondary, label: status }
   return (
     <span style={{
       display: 'inline-flex', alignItems: 'center', gap: 6,
@@ -48,7 +48,6 @@ function StatusPill({ status }: { status: string }) {
       backgroundColor: cfg.bg, color: cfg.text,
       fontSize: 11, fontWeight: 600,
     }}>
-      <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: cfg.dot, display: 'inline-block' }} />
       {cfg.label}
     </span>
   )
@@ -245,7 +244,7 @@ export function Dashboard() {
                     <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
                       <thead>
                         <tr style={{ backgroundColor: T.panelBg, borderBottom: `1px solid ${T.mutedCream}` }}>
-                          {['ID Code', 'Client Account', 'Commodity', 'Mass (KG)', 'Valuation ZAR', 'Status Flag', 'Timestamp'].map((h, i) => (
+                          {['ID Code', 'Client', 'Commodity', 'Mass (KG)', 'Price', 'Status', 'Timestamp'].map((h, i) => (
                             <th key={h} style={{ padding: '14px 20px', fontSize: 11, fontWeight: 700, color: T.inkSecondary, textTransform: 'uppercase', letterSpacing: '0.03em', textAlign: i === 3 || i === 4 ? 'right' : 'left' }}>{h}</th>
                           ))}
                         </tr>

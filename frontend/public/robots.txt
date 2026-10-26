@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /login
+Allow: /forgot-password
+Allow: /reset-password
+Disallow: /dashboard
+Disallow: /orders
+Disallow: /reports
+Disallow: /customers
+Disallow: /users
+Disallow: /notifications
+
+Sitemap: https://cmos.cloudmare.vercel.app/sitemap.xml

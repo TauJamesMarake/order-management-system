@@ -30,7 +30,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ['Satoshi', 'sans-serif'],
+        display: ['Poppins', 'sans-serif'],
         mono: ['monospace'],
         sans: ['Inter', 'sans-serif'],
       },
