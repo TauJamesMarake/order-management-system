@@ -200,7 +200,7 @@ declare global {
 }
 
 // AuthenticatedRequest
-export interface iAuthenticatedRequest extends Request {
+export interface iAuthenticatedRequest<P = Request['params']> extends Request<P> {
   user: {
     id: string
     email: string

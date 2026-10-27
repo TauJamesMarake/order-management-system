@@ -67,7 +67,7 @@ export async function createReminder(
 
 // PATCH /api/notifications/reminders/:id
 export async function updateReminder(
-  req: iAuthenticatedRequest,
+  req: iAuthenticatedRequest<{ id: string }>,
   res: Response
 ): Promise<void> {
   try {
@@ -96,7 +96,7 @@ export async function updateReminder(
 
 // PATCH /api/notifications/reminders/:id/toggle
 export async function toggleReminder(
-  req: iAuthenticatedRequest,
+  req: iAuthenticatedRequest<{ id: string }>,
   res: Response
 ): Promise<void> {
   try {
@@ -118,7 +118,7 @@ export async function toggleReminder(
 
 // DELETE /api/notifications/reminders/:id
 export async function deleteReminder(
-  req: iAuthenticatedRequest,
+  req: iAuthenticatedRequest<{ id: string }>,
   res: Response
 ): Promise<void> {
   try {

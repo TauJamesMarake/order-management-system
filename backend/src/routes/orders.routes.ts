@@ -36,14 +36,14 @@ router.get('/',
 // Single order by id
 router.get('/:id',
   verifyToken as RequestHandler,
-  OrdersController.getOrderById as RequestHandler
+  OrdersController.getOrderById as RequestHandler<{ id: string }>
 )
 
 // Audit trail, admin only
 router.get('/:id/audit',
   verifyToken as RequestHandler,
   requireRole('admin') as RequestHandler,
-  OrdersController.getOrderAuditLog as RequestHandler
+  OrdersController.getOrderAuditLog as RequestHandler<{ id: string }>
 )
 
 // CREATE ORDER
@@ -57,14 +57,14 @@ router.post('/',
 router.patch('/:id',
   verifyToken as RequestHandler,
   requireRole('admin', 'clerk') as RequestHandler,
-  OrdersController.updateOrder as RequestHandler
+  OrdersController.updateOrder as RequestHandler<{ id: string }>
 )
 
 // CANCEL ORDER, separate endpoint, explicit intent
 router.patch('/:id/cancel',
   verifyToken as RequestHandler,
   requireRole('admin', 'clerk') as RequestHandler,
-  OrdersController.cancelOrder as RequestHandler
+  OrdersController.cancelOrder as RequestHandler<{ id: string }>
 )
 
 export default router

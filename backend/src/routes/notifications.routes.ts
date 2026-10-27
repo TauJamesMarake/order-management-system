@@ -30,21 +30,21 @@ router.post('/reminders',
 router.patch('/reminders/:id',
     verifyToken as RequestHandler,
     requireRole('admin', 'clerk') as RequestHandler,
-    NotificationsController.updateReminder as RequestHandler
+    NotificationsController.updateReminder as RequestHandler<{ id: string }>
 )
 
 // TOGGLE reminder done state
 router.patch('/reminders/:id/toggle',
     verifyToken as RequestHandler,
     requireRole('admin', 'clerk') as RequestHandler,
-    NotificationsController.toggleReminder as RequestHandler
+    NotificationsController.toggleReminder as RequestHandler<{ id: string }>
 )
 
 // DELETE reminder
 router.delete('/reminders/:id',
     verifyToken as RequestHandler,
     requireRole('admin', 'clerk') as RequestHandler,
-    NotificationsController.deleteReminder as RequestHandler
+    NotificationsController.deleteReminder as RequestHandler<{ id: string }>
 )
 
 // DISMISS an order-derived (virtual) notification, by key

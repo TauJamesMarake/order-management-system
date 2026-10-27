@@ -136,7 +136,7 @@ export async function getOrderSummary(
 
 // GET /api/orders/:id
 export async function getOrderById(
-  req: iAuthenticatedRequest,
+  req: iAuthenticatedRequest<{ id: string }>,
   res: Response
 ): Promise<void> {
   try {
@@ -157,7 +157,7 @@ export async function getOrderById(
 
 // GET /api/orders/:id/audit
 export async function getOrderAuditLog(
-  req: iAuthenticatedRequest,
+  req: iAuthenticatedRequest<{ id: string }>,
   res: Response
 ): Promise<void> {
   try {
@@ -181,7 +181,7 @@ export async function getOrderAuditLog(
 
 // PATCH /api/orders/:id
 export async function updateOrder(
-  req: iAuthenticatedRequest,
+  req: iAuthenticatedRequest<{ id: string }>,
   res: Response
 ): Promise<void> {
   try {
@@ -225,7 +225,7 @@ export async function updateOrder(
 
 // PATCH /api/orders/:id/cancel
 export async function cancelOrder(
-  req: iAuthenticatedRequest,
+  req: iAuthenticatedRequest<{ id: string }>,
   res: Response
 ): Promise<void> {
   try {

@@ -47,7 +47,7 @@ export async function getBusinesses(req: Request, res: Response): Promise<void> 
 }
 
 // GET /api/platform/businesses/:id
-export async function getBusinessById(req: Request, res: Response): Promise<void> {
+export async function getBusinessById(req: Request<{ id: string }>, res: Response): Promise<void> {
     try {
         const business = await PlatformService.getBusinessById(req.params.id)
         sendSuccess(res, business)
@@ -59,7 +59,7 @@ export async function getBusinessById(req: Request, res: Response): Promise<void
 }
 
 // PATCH /api/platform/businesses/:id/suspend
-export async function suspendBusiness(req: Request, res: Response): Promise<void> {
+export async function suspendBusiness(req: Request<{ id: string }>, res: Response): Promise<void> {
     try {
         const parsed = SuspendSchema.safeParse(req.body)
         if (!parsed.success) {
@@ -87,7 +87,7 @@ export async function suspendBusiness(req: Request, res: Response): Promise<void
 }
 
 // PATCH /api/platform/businesses/:id/reactivate
-export async function reactivateBusiness(req: Request, res: Response): Promise<void> {
+export async function reactivateBusiness(req: Request<{ id: string }>, res: Response): Promise<void> {
     try {
         const business = await PlatformService.reactivateBusiness(req.params.id)
         sendSuccess(res, business, 'Business reactivated successfully.')

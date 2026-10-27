@@ -36,19 +36,19 @@ router.get(
 router.get(
     '/businesses/:id',
     verifyPlatformToken as RequestHandler,
-    PlatformController.getBusinessById as RequestHandler,
+    PlatformController.getBusinessById as RequestHandler<{ id: string }>,
 )
 
 router.patch(
     '/businesses/:id/suspend',
     verifyPlatformToken as RequestHandler,
-    PlatformController.suspendBusiness as RequestHandler,
+    PlatformController.suspendBusiness as RequestHandler<{ id: string }>,
 )
 
 router.patch(
     '/businesses/:id/reactivate',
     verifyPlatformToken as RequestHandler,
-    PlatformController.reactivateBusiness as RequestHandler,
+    PlatformController.reactivateBusiness as RequestHandler<{ id: string }>,
 )
 
 export default router

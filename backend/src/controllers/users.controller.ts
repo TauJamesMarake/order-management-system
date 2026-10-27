@@ -63,7 +63,7 @@ export async function getUsers(req: Request, res: Response): Promise<void> {
 }
 
 // GET /api/users/:id
-export async function getUserById(req: Request, res: Response): Promise<void> {
+export async function getUserById(req: Request<{ id: string }>, res: Response): Promise<void> {
     try {
         const { id } = req.params
         const requestingUser = req.user!
@@ -105,7 +105,7 @@ export async function createUser(req: Request, res: Response): Promise<void> {
 }
 
 // PATCH /api/users/:id
-export async function updateUser(req: Request, res: Response): Promise<void> {
+export async function updateUser(req: Request<{ id: string }>, res: Response): Promise<void> {
     try {
         const { id } = req.params
         const requestingUser = req.user!
@@ -139,7 +139,7 @@ export async function updateUser(req: Request, res: Response): Promise<void> {
 
 // PATCH /api/users/:id/deactivate
 // Admin only
-export async function deactivateUser(req: Request, res: Response): Promise<void> {
+export async function deactivateUser(req: Request<{ id: string }>, res: Response): Promise<void> {
     try {
         const { id } = req.params
 
@@ -159,7 +159,7 @@ export async function deactivateUser(req: Request, res: Response): Promise<void>
 
 // PATCH /api/users/:id/reactivate
 // Admin only
-export async function reactivateUser(req: Request, res: Response): Promise<void> {
+export async function reactivateUser(req: Request<{ id: string }>, res: Response): Promise<void> {
     try {
         const { id } = req.params
         const user = await UsersService.reactivateUser(id, req.user!.business_id, req.tenantSupabase!)
