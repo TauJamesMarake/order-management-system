@@ -9,7 +9,7 @@ const server = app.listen(PORT, () => {
   console.log(`\n API running`)
   console.log(`   Environment : ${process.env.NODE_ENV || 'development'}`)
   console.log(`   Port        : ${PORT}`)
-  console.log(`   Health      : http://localhost:${PORT}/health\n`)
+  console.log(`   Health      : https://order-management-system-6sjn.onrender.com/health
 })
 
 process.on('SIGTERM', () => {
