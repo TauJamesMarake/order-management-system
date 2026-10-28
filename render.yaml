@@ -1,0 +1,8 @@
+
+services:
+  - type: web
+    name: coms-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
