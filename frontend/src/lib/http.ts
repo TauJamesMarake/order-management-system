@@ -8,7 +8,7 @@ import { type iApiSuccess } from '@/types'
 
 const TOKEN_KEY = 'oms_access_token'
 //const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname)
-const configuredApiUrl = process.env.VITE_API_URL
+const configuredApiUrl = process.env.API_URL
 //const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test(configuredApiUrl))
  // ? configuredApiUrl
   //: isLocalFrontend
