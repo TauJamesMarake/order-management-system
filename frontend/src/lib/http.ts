@@ -17,7 +17,7 @@ const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test
 
 // Create the shared instance
 export const http: AxiosInstance = axios.create({
-  baseURL: apiBaseUrl,
+  baseURL: configuredApiUrl,
   timeout: 15_000,
   headers: {
     'Content-Type': 'application/json',
