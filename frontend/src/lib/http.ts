@@ -8,41 +8,13 @@ import { type iApiSuccess } from '@/types'
 
 const TOKEN_KEY = 'oms_access_token'
 const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname)
-const normalizeApiBaseUrl = (): string => {
-  const configuredApiUrl = (import.meta.env.PARCEL_API_URL ?? process.env.PARCEL_API_URL ?? '').trim()
+const configuredApiUrl = process.env.PARCEL_API_URL
+const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test(configuredApiUrl))
+  ? configuredApiUrl.replace(/\/+$/, '')
+  : isLocalFrontend
+    ? 'http://localhost:5000/api'
+    : configuredApiUrl ?? '/api'
 
-  if (!configuredApiUrl) {
-    return isLocalFrontend ? 'http://localhost:5000/api' : '/api'
-  }
-
-  const cleanApiUrl = configuredApiUrl.replace(/\/+$/, '')
-  const currentHost = window.location.hostname.toLowerCase()
-
-  // Guard against malformed mixed URLs such as:
-  // https://cloudmarecoms.vercel.app/order-management-system-6sjn.onrender.com/api
-  const mixedDomainMatch = cleanApiUrl.match(/^https?:\/\/[^/]+\/[^/]+\.(?:onrender|vercel)\.[^/]+\/.*$/i)
-
-  if (mixedDomainMatch) {
-    const withoutProtocol = cleanApiUrl.replace(/^https?:\/\//i, '')
-    const segments = withoutProtocol.split('/').filter(Boolean)
-
-    const candidateHost = segments.find((segment) => {
-      const lower = segment.toLowerCase()
-      return lower.includes('.') && !lower.includes(currentHost) && !lower.includes('vercel.app')
-    })
-
-    if (candidateHost) {
-      const hostIndex = segments.indexOf(candidateHost)
-      const remainingSegments = segments.slice(hostIndex + 1)
-      const base = `https://${candidateHost}`
-      return remainingSegments.length > 0 ? `${base}/${remainingSegments.join('/')}` : `${base}/api`
-    }
-  }
-
-  return cleanApiUrl
-}
-
-const apiBaseUrl = normalizeApiBaseUrl()
 // Create the shared instance
 export const http: AxiosInstance = axios.create({
   baseURL: apiBaseUrl,
