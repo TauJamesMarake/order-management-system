@@ -8,7 +8,7 @@ import { type iApiSuccess } from '@/types'
 
 const TOKEN_KEY = 'oms_access_token'
 // const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname)
-// const configuredApiUrl = process.env.PARCEL_API_URL
+const configuredApiUrl = process.env.API_URL
 // const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test(configuredApiUrl))
 //   ? configuredApiUrl.replace(/\/+$/, '')
 //   : isLocalFrontend
@@ -17,7 +17,8 @@ const TOKEN_KEY = 'oms_access_token'
 
 // Create the shared instance
 export const http: AxiosInstance = axios.create({
-  baseURL: 'https://order-management-system-6sjn.onrender.com/api',
+  // baseURL: 'https://order-management-system-6sjn.onrender.com/api',
+  baseURL: configuredApiUrl,
   timeout: 15_000,
   headers: {
     'Content-Type': 'application/json',
