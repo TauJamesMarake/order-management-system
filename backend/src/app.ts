@@ -33,7 +33,11 @@ const allowedClientOrigins = new Set([
 
 app.use(cors({
   origin: (origin, callback) => {
-    callback(null, !origin || allowedClientOrigins.has(origin))
+    if (!origin || allowedClientOrigins.has(origin) {
+      callback(null, true)
+    } else {
+    callback(new Error('Not allowed by CORS))
+    }
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
