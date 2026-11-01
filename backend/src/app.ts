@@ -33,10 +33,10 @@ const allowedClientOrigins = new Set([
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedClientOrigins.has(origin) {
+    if (!origin || allowedClientOrigins.has(origin)) {
       callback(null, true)
     } else {
-    callback(new Error('Not allowed by CORS))
+    callback(new Error('Not allowed by CORS'))
     }
   },
   credentials: true,
