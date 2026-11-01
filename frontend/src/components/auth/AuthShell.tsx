@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { T } from '@/lib/theme'
 
-// LEFT: Brand panel
+{/*LEFT: Brand panel */}
 function BrandPanel() {
     return (
         <div style={{
