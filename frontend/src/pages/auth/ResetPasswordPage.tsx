@@ -16,14 +16,6 @@ interface ResetValues {
 
 type RecoveryLink = { status: 'valid'; token: string } | { status: 'invalid' }
 
-/**
- * Supabase redirects here with the session in the URL *fragment*:
- *   /reset-password#access_token=…&refresh_token=…&type=recovery
- * or, when the link is expired/used:
- *   /reset-password#error=access_denied&error_code=otp_expired&…
- * Fragments are never sent to a server, so the token stays in the browser
- * until we POST it to our own API.
- */
 function readRecoveryLink(): RecoveryLink {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
   const token = params.get('access_token')

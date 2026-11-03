@@ -206,7 +206,7 @@ function BrandPanel() {
         <p style={{
           margin: '16px 0 0',
           fontFamily: 'monospace',
-          fontSize: 18,
+          fontSize: 24,
           fontWeight: 700,
           color: '#fff',
           textAlign: 'center',

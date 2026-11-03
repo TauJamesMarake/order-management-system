@@ -15,6 +15,7 @@ export const PAGE_ACCESS: Record<string, readonly UserRole[]> = {
   '/notifications': ['admin', 'clerk'],
 }
 
-export function canAccessPage(role: UserRole | null | undefined, path: string): boolean {
+export function canAccessPage(role: UserRole | null | undefined, path: string): boolean
+{
   return role !== null && role !== undefined && (PAGE_ACCESS[path]?.includes(role) ?? false)
 }

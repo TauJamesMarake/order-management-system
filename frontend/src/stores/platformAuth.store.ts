@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { type iPlatformLoginResult } from '@/types'
 
-export const PLATFORM_TOKEN_KEY = 'omni_platform_access_token'
+export const PLATFORM_TOKEN_KEY = 'coms_platform_access_token'
 
 interface iPlatformAuthState {
   admin: iPlatformLoginResult['admin'] | null
