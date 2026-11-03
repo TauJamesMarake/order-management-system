@@ -161,7 +161,7 @@ export default function SettingsPage() {
       <SideBar activePage="settings" />
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        <TopBar title="settings" searchValue="" onSearchChange={() => {}} showSearch={false} />
+        <TopBar title="settings" searchValue="" onSearchChange={() => { }} showSearch={false} />
 
         <main style={{
           width: '100%',
@@ -172,11 +172,39 @@ export default function SettingsPage() {
           flexDirection: 'column',
           gap: 24,
         }}>
-          <div>
-            <h2 style={{ margin: 0, color: T.inkPrimary, fontSize: 22, fontWeight: 700 }}>Account &amp; application settings</h2>
-            <p style={{ margin: '7px 0 0', color: T.inkSecondary, fontSize: 13, lineHeight: 1.6 }}>
-              Manage your account details, sign-in security and information about this application.
-            </p>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+            <div>
+              <h2 style={{ margin: 0, color: T.inkPrimary, fontSize: 22, fontWeight: 700 }}>Account &amp; application settings</h2>
+              <p style={{ margin: '7px 0 0', color: T.inkSecondary, fontSize: 13, lineHeight: 1.6 }}>
+                Manage your account details, sign-in security and information about this application.
+              </p>
+            </div>
+
+            {/* Sign Out Btn */}
+            <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                onClick={() => {
+                  clearAuth()
+                  navigate('/login', { replace: true })
+                }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  border: `1px solid ${T.rust}35`,
+                  borderRadius: 8,
+                  padding: '11px 16px',
+                  backgroundColor: T.white,
+                  color: T.rust,
+                  fontSize: 13,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Sign out
+              </button>
+            </div>
           </div>
 
           <section style={cardStyle} aria-labelledby="account-heading">
@@ -377,7 +405,7 @@ export default function SettingsPage() {
             </LegalDisclosure>
           </div>
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          {/* <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <button
               type="button"
               onClick={() => {
@@ -400,7 +428,7 @@ export default function SettingsPage() {
             >
               Sign out
             </button>
-          </div>
+          </div> */}
         </main>
       </div>
     </div>
