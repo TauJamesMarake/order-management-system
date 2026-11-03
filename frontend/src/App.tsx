@@ -12,6 +12,7 @@ const Reports = lazy(() => import('@/pages/Reports').then((module) => ({ default
 const Customers = lazy(() => import('@/pages/Customers').then((module) => ({ default: module.Customers })))
 const Users = lazy(() => import('@/pages/Users').then((module) => ({ default: module.Users })))
 const Notifications = lazy(() => import('@/pages/Notifications').then((module) => ({ default: module.Notifications })))
+const Settings = lazy(() => import('@/pages/Settings'))
 
 const PUBLIC_PAGE_TITLE = 'COMS | Cloudmare Order Management System'
 
@@ -112,6 +113,14 @@ export default function App() {
             <ProtectedRoute path="/notifications">
               <Notifications />
             </ProtectedRoute>}
+        />
+        <Route
+            path="/settings"
+            element={
+              <ProtectedRoute path="/settings">
+                <Settings />
+              </ProtectedRoute>
+            }
         />
 
         <Route path="*" element={<RoleHomeRedirect />} />

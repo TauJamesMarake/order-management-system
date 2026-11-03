@@ -1,7 +1,6 @@
-import React, { useState, useMemo } from 'react'
+import React, { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { T } from '@/components/ColorPalette'
-import { Settings } from '@/components/Settings'
 import { useAuthStore } from '@/stores/auth.store'
 import { useNotificationBadge } from '@/hooks/useNotificationBadge'
 import { canAccessPage } from '@/lib/roleAccess'
@@ -90,13 +89,12 @@ const NAV_ITEMS: Array<{ id: NavId; label: string; icon: React.FC<{ color: strin
     { id: 'reports', label: 'Reports', icon: ReportIcon, path: '/reports' },
     { id: 'notifications', label: 'Notifications', icon: BellIcon, path: '/notifications' },
     { id: 'users', label: 'Users', icon: UserIcon, path: '/users' },
-    { id: 'settings', label: 'Settings', icon: SettingsIcon },
+    { id: 'settings', label: 'Settings', icon: SettingsIcon, path: '/settings' },
 ]
 
 export function SideBar({ activePage }: { activePage: string }) {
     const navigate = useNavigate()
     const { user } = useAuthStore()
-    const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
     // Reads the same ['notifications'] cache TopBar's live subscription
     const badgeCount = useNotificationBadge()
@@ -169,12 +167,12 @@ export function SideBar({ activePage }: { activePage: string }) {
 
                 <nav style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {NAV_ITEMS.filter(({ path }) => !path || (user && canAccessPage(user.role, path))).map(({ id, label, icon: Icon, path }) => {
-                        const active = activePage === id || (id === 'settings' && isSettingsOpen)
+                        const active = activePage === id
                         const showBadge = id === 'notifications' && badgeCount > 0
                         return (
                             <button
                                 key={id}
-                                onClick={() => (path ? navigate(path) : setIsSettingsOpen(true))}
+                                onClick={() => path && navigate(path)}
                                 style={{
                                     display: 'flex',
                                     alignItems: 'center',
@@ -273,7 +271,6 @@ export function SideBar({ activePage }: { activePage: string }) {
                         </span>
                     </div>
                 </div>
-                {isSettingsOpen && <Settings onClose={() => setIsSettingsOpen(false)} />}
             </div>
         </aside>
     )

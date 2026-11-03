@@ -63,10 +63,12 @@ export function TopBar({
   title,
   searchValue,
   onSearchChange,
+  showSearch = true,
 }: {
   title: string
   searchValue: string
   onSearchChange: (v: string) => void
+  showSearch?: boolean
 }) {
   const { user, token } = useAuthStore()
   const navigate = useNavigate()
@@ -78,7 +80,7 @@ export function TopBar({
 
   if (!user) return null
 
-  let heading = ''
+  let heading: string
   let subtitle = ''
 
   switch (title.toLowerCase()) {
@@ -106,6 +108,10 @@ export function TopBar({
       heading = 'Notifications'
       subtitle = 'Alerts, reminders & activity feed'
       break
+    case 'settings':
+      heading = 'Settings'
+      subtitle = 'Manage your account, security and application information'
+      break
     default:
       heading = title
       break
@@ -118,7 +124,7 @@ export function TopBar({
         backgroundColor: T.white,
         padding: '0 32px',
         display: 'grid',
-        gridTemplateColumns: '1fr auto 1fr',
+        gridTemplateColumns: showSearch ? '1fr auto 1fr' : '1fr auto',
         alignItems: 'center',
         gap: 24,
         position: 'sticky',
@@ -138,7 +144,7 @@ export function TopBar({
         )}
       </div>
 
-      <div style={{ position: 'relative', width: 380, maxWidth: 380 }}>
+      {showSearch && <div style={{ position: 'relative', width: 380, maxWidth: 380 }}>
         <span
           style={{
             position: 'absolute',
@@ -166,7 +172,7 @@ export function TopBar({
             color: T.inkPrimary,
           }}
         />
-      </div>
+      </div>}
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 24 }}>
         {canView && (

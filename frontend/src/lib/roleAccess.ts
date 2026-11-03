@@ -13,6 +13,7 @@ export const PAGE_ACCESS: Record<string, readonly UserRole[]> = {
   '/customers': ['admin', 'clerk', 'viewer'],
   '/users': ['admin'],
   '/notifications': ['admin', 'clerk'],
+  '/settings': ['admin', 'clerk', 'viewer'],
 }
 
 export function canAccessPage(role: UserRole | null | undefined, path: string): boolean
