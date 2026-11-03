@@ -22,9 +22,9 @@ const ROLE_CFG: Record<UserRole, { bg: string; text: string; label: string }> = 
   viewer: { bg: T.panelBg, text: T.inkSecondary, label: 'Viewer' },
 }
 
-const STATUS_CFG: Record<'active' | 'inactive', { bg: string; text: string; dot: string; label: string }> = {
-  active: { bg: '#D4ECEC', text: '#0A4A4A', dot: T.success, label: 'Active' },
-  inactive: { bg: '#FAE8E5', text: '#6B1A10', dot: T.rust, label: 'Inactive' },
+const STATUS_CFG: Record<'active' | 'inactive', { bg: string; text: string; label: string }> = {
+  active: { bg: '#0A4A4A', text: '#D4ECEC', label: 'Active' },
+  inactive: { bg: '#6B1A10', text: '#FAE8E5', label: 'Inactive' },
 }
 
 function RolePill({ role }: { role: UserRole }) {
@@ -47,7 +47,6 @@ function StatusPill({ isActive }: { isActive: boolean }) {
       padding: '5px 12px', borderRadius: 30,
       backgroundColor: cfg.bg, color: cfg.text, fontSize: 12, fontWeight: 600,
     }}>
-      <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: cfg.dot, display: 'inline-block' }} />
       {cfg.label}
     </span>
   )
