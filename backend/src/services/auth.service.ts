@@ -161,3 +161,43 @@ export async function updatePassword(
     )
   }
 }
+
+// POST /api/auth/change-password
+export async function changePassword(
+  userId: string,
+  email: string,
+  currentPassword: string,
+  newPassword: string
+): Promise<void> {
+  const verificationClient = createClient(
+    process.env.SUPABASE_URL!,
+    process.env.SUPABASE_ANON_KEY!,
+    { auth: { autoRefreshToken: false, persistSession: false } }
+  )
+
+  const { data, error } = await verificationClient.auth.signInWithPassword({
+    email,
+    password: currentPassword,
+  })
+
+  if (error?.status === 429) {
+    throw new AuthOperationError('Too many password attempts. Please try again later.', 429)
+  }
+  if (error && error.status && error.status < 500) {
+    throw new AuthOperationError('Current password is incorrect.', 400)
+  }
+  if (error) {
+    throw new AuthOperationError('Password verification is temporarily unavailable.', 500)
+  }
+  if (!data.user || data.user.id !== userId) {
+    throw new AuthOperationError('Current password is incorrect.', 400)
+  }
+
+  const { error: updateError } = await supabase.auth.admin.updateUserById(userId, {
+    password: newPassword,
+  })
+
+  if (updateError) {
+    throw new AuthOperationError('Password update is temporarily unavailable.', 500)
+  }
+}

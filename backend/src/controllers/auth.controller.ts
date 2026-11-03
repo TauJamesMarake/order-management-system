@@ -20,6 +20,13 @@ const UpdatePasswordSchema = z.object({
     .max(72, 'Password must be no more than 72 characters.'),
 })
 
+const ChangePasswordSchema = z.object({
+  current_password: z.string().min(1, 'Current password is required.'),
+  new_password: z.string()
+    .min(8, 'Password must be at least 8 characters.')
+    .max(72, 'Password must be no more than 72 characters.'),
+})
+
 // POST /api/auth/login
 export async function login(req: Request, res: Response): Promise<void> {
   try {
@@ -101,6 +108,40 @@ export async function updatePassword(req: Request, res: Response): Promise<void>
     }
 
     console.error('[updatePassword] Unexpected error:', err)
+    sendError(res, 'Password update failed.', 500)
+  }
+}
+
+// POST /api/auth/change-password
+export async function changePassword(req: Request, res: Response): Promise<void> {
+  const parsed = ChangePasswordSchema.safeParse(req.body)
+  if (!parsed.success) {
+    sendError(res, 'Validation failed.', 400, parsed.error.flatten().fieldErrors)
+    return
+  }
+
+  try {
+    const user = req.user
+    if (!user) {
+      sendError(res, 'Authentication required.', 401)
+      return
+    }
+
+    await AuthService.changePassword(
+      user.id,
+      user.email,
+      parsed.data.current_password,
+      parsed.data.new_password
+    )
+    sendSuccess(res, null, 'Password updated. Please sign in again with your new password.')
+  } catch (err) {
+    if (err instanceof AuthService.AuthOperationError) {
+      if (err.statusCode >= 500) console.error('[changePassword]', err.message)
+      sendError(res, err.message, err.statusCode)
+      return
+    }
+
+    console.error('[changePassword] Unexpected error:', err)
     sendError(res, 'Password update failed.', 500)
   }
 }
