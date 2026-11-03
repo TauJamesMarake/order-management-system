@@ -181,6 +181,7 @@ The API base URL is `http://localhost:5000/api` in local development. Except for
 | --- | --- | --- | --- |
 | `POST` | `/auth/login` | Public | Sign in a business user |
 | `POST` | `/auth/reset-password` | Public | Request a password reset |
+| `POST` | `/auth/update-password` | Public; requires the access and refresh tokens from a recovery link | Set a new password |
 | `POST` | `/auth/logout` | Business user | Sign out |
 | `GET` | `/auth/me` | Business user | Get the current user's profile |
 
