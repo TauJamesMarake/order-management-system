@@ -5,8 +5,8 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios'
 import { type iApiSuccess } from '@/types'
+import { TOKEN_KEY, useAuthStore } from '@/stores/auth.store'
 
-const TOKEN_KEY = 'coms_access_token'
 // const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname)
 const configuredApiUrl = process.env.API_KEY
 // const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test(configuredApiUrl))
@@ -57,12 +57,9 @@ http.interceptors.response.use(
     const requestUrl = error.config?.url
     const isLoginRequest = typeof requestUrl === 'string' && requestUrl.includes('/auth/login')
 
-    if (status === 401) {
-      sessionStorage.removeItem(TOKEN_KEY)
-
-      if (!isLoginRequest) {
-        window.location.href = '/login'
-      }
+    if (status === 401 && !isLoginRequest) {
+      useAuthStore.getState().clearAuth()
+      window.location.href = '/login'
     }
 
     const errorBlob = error.response?.data
