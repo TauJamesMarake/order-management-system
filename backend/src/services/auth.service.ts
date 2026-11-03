@@ -25,6 +25,13 @@ export interface iLoginResult {
   }
 }
 
+export class AuthOperationError extends Error {
+  constructor(message: string, public readonly statusCode: number) {
+    super(message)
+    this.name = 'AuthOperationError'
+  }
+}
+
 // POST /api/auth/login
 export async function login(
   email: string,
@@ -115,5 +122,42 @@ export async function requestPasswordReset(email: string): Promise<void> {
 
   if (error) {
     console.error('[AuthService] Password reset error:', error.message)
+  }
+}
+
+// POST /api/auth/update-password
+export async function updatePassword(
+  accessToken: string,
+  refreshToken: string,
+  password: string
+): Promise<void> {
+  const recoveryClient = createClient(
+    process.env.SUPABASE_URL!,
+    process.env.SUPABASE_ANON_KEY!,
+    { auth: { autoRefreshToken: false, persistSession: false } }
+  )
+
+  const { data: session, error: sessionError } = await recoveryClient.auth.setSession({
+    access_token: accessToken,
+    refresh_token: refreshToken,
+  })
+
+  if (sessionError || !session.user) {
+    throw new AuthOperationError(
+      sessionError?.status && sessionError.status < 500
+        ? 'This password reset link is invalid or has expired.'
+        : 'Password update is temporarily unavailable.',
+      sessionError?.status && sessionError.status < 500 ? 400 : 500
+    )
+  }
+
+  const { error } = await recoveryClient.auth.updateUser({ password })
+  if (error) {
+    throw new AuthOperationError(
+      error.status && error.status < 500
+        ? error.message
+        : 'Password update is temporarily unavailable.',
+      error.status && error.status < 500 ? 400 : 500
+    )
   }
 }

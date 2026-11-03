@@ -7,6 +7,7 @@ const router = Router()
 // Public
 router.post('/login',          AuthController.login)
 router.post('/reset-password', AuthController.requestPasswordReset)
+router.post('/update-password', AuthController.updatePassword)
 
 // Protected
 router.post('/logout', verifyToken as RequestHandler, AuthController.logout)
