@@ -10,7 +10,7 @@ import { PLATFORM_TOKEN_KEY, usePlatformAuthStore } from '@/stores/platformAuth.
 const isLocalFrontend = ['localhost', '127.0.0.1'].includes(
     window.location.hostname,
 )
-const configuredApiUrl = process.env.VITE_API_URL
+const configuredApiUrl = process.env.API_URL
 
 const apiBaseUrl =
     configuredApiUrl &&
@@ -18,7 +18,7 @@ const apiBaseUrl =
         ? configuredApiUrl
         : isLocalFrontend
             ? 'http://localhost:5000/api'
-            : configuredApiUrl ?? '/api'
+            : configuredApiUrl ?? 'https://order-management-system-6sjn.onrender.com/api'
 
 // Dedicated HTTP instance for platform administration.
 export const platformHttp: AxiosInstance = axios.create({

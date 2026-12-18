@@ -13,7 +13,7 @@ const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test
   ? configuredApiUrl
   : isLocalFrontend
     ? 'http://localhost:5000/api'
-    : configuredApiUrl ?? '/api'
+    : configuredApiUrl ?? 'https://order-management-system-6sjn.onrender.com/api'
 
 // Create the shared instance
 export const http: AxiosInstance = axios.create({
