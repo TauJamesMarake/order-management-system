@@ -7,17 +7,17 @@ import axios, {
 import { type iApiSuccess } from '@/types'
 import { TOKEN_KEY, useAuthStore } from '@/stores/auth.store'
 
-// const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname)
 const configuredApiUrl = process.env.API_KEY
-// const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test(configuredApiUrl))
-//   ? configuredApiUrl
-//   : isLocalFrontend
-//     ? 'http://localhost:5000/api'
-//     : configuredApiUrl ?? '/api'
+const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test(configuredApiUrl))
+  ? configuredApiUrl
+  : isLocalFrontend
+    ? 'http://localhost:5000/api'
+    : configuredApiUrl ?? '/api'
 
 // Create the shared instance
 export const http: AxiosInstance = axios.create({
-  baseURL: configuredApiUrl,
+  baseURL: apiBaseUrl,
   timeout: 15_000,
   headers: {
     'Content-Type': 'application/json',

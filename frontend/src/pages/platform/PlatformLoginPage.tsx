@@ -78,7 +78,7 @@ export function PlatformLoginPage() {
             textTransform: 'uppercase',
           }}
         >
-          OMNI
+          COMS
         </p>
 
         <h1
