@@ -8,7 +8,7 @@ import { type iApiSuccess } from '@/types'
 import { TOKEN_KEY, useAuthStore } from '@/stores/auth.store'
 
 const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname)
-const configuredApiUrl = process.env.API_KEY
+const configuredApiUrl = process.env.API_URL
 const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test(configuredApiUrl))
   ? configuredApiUrl
   : isLocalFrontend
