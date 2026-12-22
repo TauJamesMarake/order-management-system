@@ -20,7 +20,6 @@ import { useAuthStore } from '@/stores/auth.store'
 import type { iOrderSummary, OrderStatus } from '@/types'
 import { TopBar } from '@/components/TopBar'
 import { SideBar } from '@/components/SideBar'
-import { Settings } from '@/components/Settings'
 
 import { T } from '@/components/ColorPalette'
 
@@ -70,7 +69,6 @@ export function Reports() {
   const [activePage] = useState('reports')
   const [isExporting, setIsExporting] = useState<string | null>(null)
   const [exportError, setExportError] = useState<string | null>(null)
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false)
   const [searchValue, setSearchValue] = useState('')
 
   useEffect(() => {
@@ -111,8 +109,6 @@ export function Reports() {
     return (
       <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: T.mutedCream, fontFamily: 'Inter, sans-serif' }}>
         <SideBar activePage={activePage} />
-        {isSettingsOpen && <Settings onClose={() => setIsSettingsOpen(false)} />}
-
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
           <TopBar title="Access Denied" searchValue="" onSearchChange={() => { }} />
           <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32 }}>

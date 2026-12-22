@@ -14,31 +14,29 @@ interface ResetValues {
   confirm: string
 }
 
-type RecoveryLink = { status: 'valid'; token: string } | { status: 'invalid' }
+type RecoveryLink =
+  | { status: 'valid'; accessToken: string; refreshToken: string }
+  | { status: 'invalid' }
 
-/**
- * Supabase redirects here with the session in the URL *fragment*:
- *   /reset-password#access_token=…&refresh_token=…&type=recovery
- * or, when the link is expired/used:
- *   /reset-password#error=access_denied&error_code=otp_expired&…
- * Fragments are never sent to a server, so the token stays in the browser
- * until we POST it to our own API.
- */
 function readRecoveryLink(): RecoveryLink {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
-  const token = params.get('access_token')
+  const accessToken = params.get('access_token')
+  const refreshToken = params.get('refresh_token')
 
   if (params.get('error') || params.get('error_code')) return { status: 'invalid' }
-  if (!token || params.get('type') !== 'recovery') return { status: 'invalid' }
+  if (!accessToken || !refreshToken || params.get('type') !== 'recovery') {
+    return { status: 'invalid' }
+  }
 
-  return { status: 'valid', token }
+  return { status: 'valid', accessToken, refreshToken }
 }
 
 interface iResetFormProps {
-  token: string
+  accessToken: string
+  refreshToken: string
 }
 
-function ResetForm({ token }: iResetFormProps) {
+function ResetForm({ accessToken, refreshToken }: iResetFormProps) {
   const navigate = useNavigate()
   const clearAuth = useAuthStore((s) => s.clearAuth)
   const [showPwd, setShowPwd] = useState(false)
@@ -50,7 +48,11 @@ function ResetForm({ token }: iResetFormProps) {
 
   const mutation = useMutation<null, Error, ResetValues>({
     mutationFn: ({ password }) =>
-      post<null>('/auth/update-password', { access_token: token, password }),
+      post<null>('/auth/update-password', {
+        access_token: accessToken,
+        refresh_token: refreshToken,
+        password,
+      }),
     onSuccess: () => {
       // The backend revokes all sessions; drop any stale local one too.
       clearAuth()
@@ -147,7 +149,7 @@ export function ResetPasswordPage() {
 
   return (
     <AuthShell title="New password" compactTitle>
-      <ResetForm token={link.token} />
+      <ResetForm accessToken={link.accessToken} refreshToken={link.refreshToken} />
     </AuthShell>
   )
 }

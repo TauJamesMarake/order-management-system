@@ -7,7 +7,6 @@ import { useAuthStore } from '@/stores/auth.store'
 import type { iUser, UserRole } from '@/types'
 import { TopBar } from '@/components/TopBar'
 import { SideBar } from '@/components/SideBar'
-import { Settings } from '@/components/Settings'
 import { T } from '@/components/ColorPalette'
 
 function fmtDate(iso: string): string {
@@ -91,7 +90,6 @@ export function Users() {
   const { user: currentUser } = useAuthStore()
   const queryClient = useQueryClient()
   const [activePage] = useState('users')
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
   const [roleFilter, setRoleFilter] = useState<'' | UserRole>('')
   const [statusFilter, setStatusFilter] = useState<'' | 'active' | 'inactive'>('')
@@ -203,7 +201,6 @@ export function Users() {
     return (
       <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: T.mutedCream, fontFamily: 'Inter, sans-serif' }}>
         <SideBar activePage={activePage} />
-        {isSettingsOpen && <Settings onClose={() => setIsSettingsOpen(false)} />}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
           <TopBar title="Access Denied" searchValue="" onSearchChange={() => { }} />
           <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 32 }}>
@@ -228,8 +225,6 @@ export function Users() {
   return (
     <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: T.mutedCream, fontFamily: 'Inter, sans-serif' }}>
       <SideBar activePage={activePage} />
-      {isSettingsOpen && <Settings onClose={() => setIsSettingsOpen(false)} />}
-
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
         <TopBar title="users" searchValue={searchValue} onSearchChange={setSearchValue} />
 

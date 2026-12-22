@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { useForm } from 'react-hook-form'
-import { useNavigate, Link } from 'react-router-dom'
+import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { useMutation } from '@tanstack/react-query'
 import { post } from '@/lib/http'
 import { useAuthStore } from '@/stores/auth.store'
@@ -206,7 +206,7 @@ function BrandPanel() {
         <p style={{
           margin: '16px 0 0',
           fontFamily: 'monospace',
-          fontSize: 18,
+          fontSize: 24,
           fontWeight: 700,
           color: '#fff',
           textAlign: 'center',
@@ -358,6 +358,13 @@ function SignInForm({ onSuccess }: { onSuccess: () => void }) {
 
 export function LoginPage() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const loginState = location.state as { passwordChanged?: boolean; passwordReset?: boolean } | null
+  const loginMessage = loginState?.passwordChanged
+    ? 'Your password has been updated. Sign in with your new password.'
+    : loginState?.passwordReset
+      ? 'Your password has been reset. Sign in with your new password.'
+      : null
 
   return (
     <>
@@ -421,6 +428,21 @@ export function LoginPage() {
             }}>
               Sign In
             </h1>
+
+            {loginMessage && (
+              <p role="status" style={{
+                margin: '0 0 22px',
+                padding: '12px 14px',
+                border: `1px solid ${T.teal}55`,
+                borderRadius: 8,
+                backgroundColor: `${T.teal}12`,
+                color: T.deepTeal,
+                fontSize: 13,
+                lineHeight: 1.5,
+              }}>
+                {loginMessage}
+              </p>
+            )}
 
             <SignInForm onSuccess={() => void navigate('/dashboard', { replace: true })} />
           </div>

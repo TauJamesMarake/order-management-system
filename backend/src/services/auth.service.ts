@@ -25,6 +25,13 @@ export interface iLoginResult {
   }
 }
 
+export class AuthOperationError extends Error {
+  constructor(message: string, public readonly statusCode: number) {
+    super(message)
+    this.name = 'AuthOperationError'
+  }
+}
+
 // POST /api/auth/login
 export async function login(
   email: string,
@@ -115,5 +122,82 @@ export async function requestPasswordReset(email: string): Promise<void> {
 
   if (error) {
     console.error('[AuthService] Password reset error:', error.message)
+  }
+}
+
+// POST /api/auth/update-password
+export async function updatePassword(
+  accessToken: string,
+  refreshToken: string,
+  password: string
+): Promise<void> {
+  const recoveryClient = createClient(
+    process.env.SUPABASE_URL!,
+    process.env.SUPABASE_ANON_KEY!,
+    { auth: { autoRefreshToken: false, persistSession: false } }
+  )
+
+  const { data: session, error: sessionError } = await recoveryClient.auth.setSession({
+    access_token: accessToken,
+    refresh_token: refreshToken,
+  })
+
+  if (sessionError || !session.user) {
+    throw new AuthOperationError(
+      sessionError?.status && sessionError.status < 500
+        ? 'This password reset link is invalid or has expired.'
+        : 'Password update is temporarily unavailable.',
+      sessionError?.status && sessionError.status < 500 ? 400 : 500
+    )
+  }
+
+  const { error } = await recoveryClient.auth.updateUser({ password })
+  if (error) {
+    throw new AuthOperationError(
+      error.status && error.status < 500
+        ? error.message
+        : 'Password update is temporarily unavailable.',
+      error.status && error.status < 500 ? 400 : 500
+    )
+  }
+}
+
+// POST /api/auth/change-password
+export async function changePassword(
+  userId: string,
+  email: string,
+  currentPassword: string,
+  newPassword: string
+): Promise<void> {
+  const verificationClient = createClient(
+    process.env.SUPABASE_URL!,
+    process.env.SUPABASE_ANON_KEY!,
+    { auth: { autoRefreshToken: false, persistSession: false } }
+  )
+
+  const { data, error } = await verificationClient.auth.signInWithPassword({
+    email,
+    password: currentPassword,
+  })
+
+  if (error?.status === 429) {
+    throw new AuthOperationError('Too many password attempts. Please try again later.', 429)
+  }
+  if (error && error.status && error.status < 500) {
+    throw new AuthOperationError('Current password is incorrect.', 400)
+  }
+  if (error) {
+    throw new AuthOperationError('Password verification is temporarily unavailable.', 500)
+  }
+  if (!data.user || data.user.id !== userId) {
+    throw new AuthOperationError('Current password is incorrect.', 400)
+  }
+
+  const { error: updateError } = await supabase.auth.admin.updateUserById(userId, {
+    password: newPassword,
+  })
+
+  if (updateError) {
+    throw new AuthOperationError('Password update is temporarily unavailable.', 500)
   }
 }

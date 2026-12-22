@@ -18,7 +18,7 @@ const apiBaseUrl =
         ? configuredApiUrl
         : isLocalFrontend
             ? 'http://localhost:5000/api'
-            : configuredApiUrl ?? '/api'
+            : configuredApiUrl ?? 'https://order-management-system-6sjn.onrender.com/api'
 
 // Dedicated HTTP instance for platform administration.
 export const platformHttp: AxiosInstance = axios.create({

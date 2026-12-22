@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { type iAuthUser, type UserRole } from '@/types'
 
-export const TOKEN_KEY = 'oms_access_token'
+export const TOKEN_KEY = 'coms_access_token'
 
 interface iAuthState {
   user: iAuthUser | null

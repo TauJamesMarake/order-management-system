@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useAuthStore } from '@/stores/auth.store'
+import { usePlatformAuthStore } from '@/stores/platformAuth.store'
 import { canAccessPage, ROLE_HOME_PATH } from '@/lib/roleAccess'
+import { PlatformProtectedRoute } from '@/components/platform/PlatformProtectedRoute'
 
 const LoginPage = lazy(() => import('@/pages/auth/LoginPage').then((module) => ({ default: module.LoginPage })))
 const ForgotPasswordPage = lazy(() => import('@/pages/auth/ForgotPasswordPage'))
@@ -12,6 +14,9 @@ const Reports = lazy(() => import('@/pages/Reports').then((module) => ({ default
 const Customers = lazy(() => import('@/pages/Customers').then((module) => ({ default: module.Customers })))
 const Users = lazy(() => import('@/pages/Users').then((module) => ({ default: module.Users })))
 const Notifications = lazy(() => import('@/pages/Notifications').then((module) => ({ default: module.Notifications })))
+const Settings = lazy(() => import('@/pages/Settings'))
+const PlatformLoginPage = lazy(() => import('@/pages/platform/PlatformLoginPage'))
+const PlatformBusinessesPage = lazy(() => import('@/pages/platform/PlatformBusinessesPage'))
 
 const PUBLIC_PAGE_TITLE = 'COMS | Cloudmare Order Management System'
 
@@ -40,9 +45,16 @@ function RoleHomeRedirect() {
 export default function App() {
   const { pathname } = useLocation()
   const { isAuthenticated, user } = useAuthStore()
+  const isPlatformAuthenticated = usePlatformAuthStore((state) => state.isAuthenticated)
 
   useEffect(() => {
-    const isPublicPage = ['/login', '/forgot-password', '/reset-password'].includes(pathname)
+    const isPublicPage = ['/login', '/forgot-password', '/reset-password', '/platform/login'].includes(pathname)
+    if (pathname.startsWith('/platform')) {
+      document.title = isPlatformAuthenticated
+        ? `Platform | COMS`
+        : `Platform Login | COMS`
+      return
+    }
     if (!isAuthenticated || !user || isPublicPage) {
       document.title = PUBLIC_PAGE_TITLE
       return
@@ -56,7 +68,7 @@ export default function App() {
       .replace(/\b\w/g, (letter: string) => letter.toUpperCase())
 
     document.title = activePage ? `${activePage} | COMS` : PUBLIC_PAGE_TITLE
-  }, [isAuthenticated, pathname, user])
+  }, [isAuthenticated, isPlatformAuthenticated, pathname, user])
 
   return (
     <Suspense fallback={<div role="status" aria-label="Loading page" />}>
@@ -64,6 +76,22 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route
+          path="/platform/login"
+          element={
+            isPlatformAuthenticated
+              ? <Navigate to="/platform/businesses" replace />
+              : <PlatformLoginPage />
+          }
+        />
+        <Route
+          path="/platform/businesses"
+          element={
+            <PlatformProtectedRoute>
+              <PlatformBusinessesPage />
+            </PlatformProtectedRoute>
+          }
+        />
         <Route
           path="/dashboard"
           element={
@@ -113,7 +141,19 @@ export default function App() {
               <Notifications />
             </ProtectedRoute>}
         />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute path="/settings">
+              <Settings />
+            </ProtectedRoute>
+          }
+        />
 
+        <Route
+          path="/platform/*"
+          element={<Navigate to={isPlatformAuthenticated ? '/platform/businesses' : '/platform/login'} replace />}
+        />
         <Route path="*" element={<RoleHomeRedirect />} />
       </Routes>
     </Suspense>

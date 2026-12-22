@@ -5,15 +5,15 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios'
 import { type iApiSuccess } from '@/types'
+import { TOKEN_KEY, useAuthStore } from '@/stores/auth.store'
 
-const TOKEN_KEY = 'oms_access_token'
 const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname)
 const configuredApiUrl = process.env.API_URL
 const apiBaseUrl = configuredApiUrl && (!isLocalFrontend || /^https?:\/\//i.test(configuredApiUrl))
   ? configuredApiUrl
   : isLocalFrontend
     ? 'http://localhost:5000/api'
-    : configuredApiUrl ?? '/api'
+    : configuredApiUrl ?? 'https://order-management-system-6sjn.onrender.com/api'
 
 // Create the shared instance
 export const http: AxiosInstance = axios.create({
@@ -57,12 +57,9 @@ http.interceptors.response.use(
     const requestUrl = error.config?.url
     const isLoginRequest = typeof requestUrl === 'string' && requestUrl.includes('/auth/login')
 
-    if (status === 401) {
-      sessionStorage.removeItem(TOKEN_KEY)
-
-      if (!isLoginRequest) {
-        window.location.href = '/login'
-      }
+    if (status === 401 && !isLoginRequest) {
+      useAuthStore.getState().clearAuth()
+      window.location.href = '/login'
     }
 
     const errorBlob = error.response?.data
