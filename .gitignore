@@ -6,3 +6,4 @@ node_modules/
 scripts/
 tests/
 .checklist
+backend/src/db/migrations/v2.1_client_portal_intake.sql
